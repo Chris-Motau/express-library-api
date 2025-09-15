@@ -1,17 +1,24 @@
-import bodyParser from 'body-parser'
-import express, {Express} from 'express'
-import { loggerMiddleware } from './middleware/logger'
-import router from './routes/Author'
+import express, { Express } from "express";
+import { loggerMiddleware } from "./middleware/logger";
+import authorRoutes from "./routes/Author";
+import bookRoutes from "./routes/Book";
+import { notFoundHandler, errorHandler } from "./middleware/error";
 
-const app: Express = express()
-const PORT = process.env.PORT || 9000
+const app: Express = express();
+const PORT = process.env.PORT || 9000;
 
-app.use(express.json())
-app.use(bodyParser.json())
+// Middleware
+app.use(express.json());
+app.use(loggerMiddleware);
 
-app.use(loggerMiddleware)
-app.use("/v1/Authors", router)
+// Routes
+app.use("/v1/authors", authorRoutes);
+app.use("/v1/books", bookRoutes);
+
+// Error handling
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
-})
+  console.log(`Server is running at http://localhost:${PORT}`);
+});
