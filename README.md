@@ -12,9 +12,11 @@ TOOLS:
 LANGUAGES:
 * Typescript
 
-# INSTALLATION
+# INSTALLATION/SETUP
 * clone repository -git clone https://github.com/Chris-Motau/express-library-api.git
 * navigate to (cd express-library-api)
+* git checkout dev
+* install dependencies(npm install)
 * run (npm run dev) to start server.
 
 # API ENDPOINTS
